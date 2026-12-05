@@ -1,0 +1,32 @@
+done:
+click
+fill
+selectOption
+auto suggestive dropdown
+hover
+httpcredentials
+setInputFiles
+data table
+keyboard
+iframes
+scroll
+prompts
+visual testing
+css
+muttiple tabs
+retries
+video 
+workers
+api testing 
+Playwright inbuilit locators
+BDD
+.env ,loggers
+POM 
+in progress:
+date picker 
+radio button
+ci/cd pipeline , json ,
+configuration
+code gen 
+playwright inspector
+allure report
