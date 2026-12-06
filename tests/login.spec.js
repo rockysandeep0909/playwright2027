@@ -245,3 +245,41 @@ test('TC 15 - Handling basic auth ', async ({browser})=>{
    await page.waitForTimeout(3000)
 
 })
+
+test('TC 16 - Move hover ', async ({page})=>{
+   await page.goto("https://paytm.com/");
+   await page.locator("//li[text()='Paytm for Business']").hover();
+   await page.waitForTimeout(4000);
+} )
+
+test('TC 17 - Handling vertical scroll down in playwright' , async ({page})=>{
+    
+   await page.goto("https://www.saucedemo.com/");
+   // enter username
+   await page.locator("//input[@id='user-name']").fill("standard_user");
+   // enter password 
+   await page.locator("//input[@name='password']").fill("secret_sauce");
+   // click on login button
+   await page.locator("//input[@type='submit']").click();
+   await page.waitForTimeout(5000);
+
+   // Pending Assertion
+   await  expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+
+   await page.evaluate(()=>window.scrollBy(0,600));
+   await page.waitForTimeout(4000);
+   await page.evaluate(()=>window.scrollBy(0,-500));
+   await page.waitForTimeout(4000);
+
+
+
+
+})
+
+test('TC 18 - Horizontal scroll ',async ({page})=>{
+   await page.goto("data:text/html,<html><body style='margin:0'><div style='width:2000px;height:200px;background:linear-gradient(to right, red, blue);'></div></body></html>")
+   await page.evaluate(()=>window.scrollBy(500,0));
+   await page.waitForTimeout(4000);
+   await page.evaluate(()=>window.scrollBy(-500,0));
+   await page.waitForTimeout(4000);
+})
