@@ -307,3 +307,12 @@ test('TC 19 - Handling multiple windows in playwright', async ({browser})=>{
    
 
 })
+
+
+test('TC 20 - Using css instead of xpath in playwright', async ({page})=>{
+   await page.goto("https://www.saucedemo.com/");
+   await page.locator("#user-name").fill("standard_user");
+   await page.locator("[name='password']").fill("secret_sauce");
+   await page.locator(".submit-button").click();
+
+})
