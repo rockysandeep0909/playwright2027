@@ -19,7 +19,7 @@ test('@smoke TC 01 - login to sauce labs using valid username and password', asy
 })
 
 
-test('TC 02 - Dropdown example', async ({page})=>{
+test('@ regression TC 02 - Dropdown example', async ({page})=>{
 //implementation  
    // launch url 
    await page.goto("https://www.saucedemo.com/");
@@ -282,4 +282,28 @@ test('TC 18 - Horizontal scroll ',async ({page})=>{
    await page.waitForTimeout(4000);
    await page.evaluate(()=>window.scrollBy(-500,0));
    await page.waitForTimeout(4000);
+})
+
+test('TC 19 - Handling multiple windows in playwright', async ({browser})=>{
+   const context=await browser.newContext();
+   const page=await context.newPage();
+  
+   await page.goto("https://paytm.com/");
+   await page.locator("//li[text()='Paytm for Business']").hover();
+   //await page.locator("//a[text()='Insurance']").click();
+
+
+   const [insuranceTab]=await Promise.all([
+      context.waitForEvent('page'),
+      await page.locator("//a[text()='Insurance']").click()
+   ]);
+
+
+   await insuranceTab.locator("//div[@class='loginBtn']").click();
+   await insuranceTab.waitForTimeout(3000);
+   
+
+   await page.locator("//span[@title='Sign In']").click();
+   
+
 })
