@@ -1,7 +1,7 @@
 // login using valid username and password
 import {test,expect} from 'playwright/test'
 
-test('TC 01 - login to sauce labs using valid username and password', async ({page})=>{
+test('@smoke TC 01 - login to sauce labs using valid username and password', async ({page})=>{
    //implementation  
    // launch url 
    await page.goto("https://www.saucedemo.com/");
