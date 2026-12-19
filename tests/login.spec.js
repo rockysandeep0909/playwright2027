@@ -1,20 +1,21 @@
 // login using valid username and password
 import {test,expect} from 'playwright/test'
+import 'dotenv/config'
 
 test('@smoke TC 01 - login to sauce labs using valid username and password', async ({page})=>{
    //implementation  
    // launch url 
-   await page.goto("https://www.saucedemo.com/");
+   await page.goto(process.env.BaseUrl);
    // enter username
-   await page.locator("//input[@id='user-name']").fill("standard_user");
+   await page.locator("//input[@id='user-name']").fill(process.env.user_name);
    // enter password 
-   await page.locator("//input[@name='password']").fill("secret_sauce");
+   await page.locator("//input[@name='password']").fill(process.env.password);
    // click on login button
    await page.locator("//input[@type='submit']").click();
    await page.waitForTimeout(5000);
 
-   // Pending Assertion
-   await  expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+   // Pending Assertion 
+   await  expect(page).toHaveURL(process.env.InventoryUrl);
 
 })
 
@@ -22,17 +23,17 @@ test('@smoke TC 01 - login to sauce labs using valid username and password', asy
 test('@ regression TC 02 - Dropdown example', async ({page})=>{
 //implementation  
    // launch url 
-   await page.goto("https://www.saucedemo.com/");
+   await page.goto(process.env.BaseUrl);
    // enter username
-   await page.locator("//input[@id='user-name']").fill("standard_user");
+   await page.locator("//input[@id='user-name']").fill(process.env.user_name);
    // enter password 
-   await page.locator("//input[@name='password']").fill("secret_sauce");
+   await page.locator("//input[@name='password']").fill(process.env.password);
    // click on login button
    await page.locator("//input[@type='submit']").click();
    await page.waitForTimeout(5000);
 
    // Pending Assertion
-   await  expect(page).toHaveURL("https://www.saucedemo.com/inventory.html");
+   await  expect(page).toHaveURL(process.env.InventoryUrl);
 
 
    let dropDown=await page.locator("//select[@class='product_sort_container']")
@@ -287,7 +288,7 @@ test('TC 18 - Horizontal scroll ',async ({page})=>{
 test('TC 19 - Handling multiple windows in playwright', async ({browser})=>{
    const context=await browser.newContext();
    const page=await context.newPage();
-  
+   
    await page.goto("https://paytm.com/");
    await page.locator("//li[text()='Paytm for Business']").hover();
    //await page.locator("//a[text()='Insurance']").click();
@@ -316,3 +317,32 @@ test('TC 20 - Using css instead of xpath in playwright', async ({page})=>{
    await page.locator(".submit-button").click();
 
 })
+
+test.only("TC 21 - inbuilt playwright locator", async ({page})=>{
+     await page.goto("https://www.saucedemo.com/");
+     
+     await expect(page.getByText('Swag Labs',{ exact: true })).toBeVisible();
+     await page.getByPlaceholder("Username").fill("standard_user")
+     await page.waitForTimeout(4000)
+     // getByLabel //await page.getByLabel('Password').fill('secret');
+     await page.getByPlaceholder("Password").fill("secret_sauce");
+
+     // to click login button - locate by test id
+
+   //await page.getByTestId("login-button").click();
+   await page.getByRole('button',{name:'Login'}).click();
+
+   await page.getByAltText("Sauce Labs Backpack").click();
+   await page.waitForTimeout(4000)
+
+
+ 
+
+})
+
+test.only("TC 22 - using test id", async ({page})=>{
+   await page.goto("https://www.saucedemo.com/");
+   await page.getByTestId("username").fill("standard_user");
+   await page.getByTestId("password").fill("secret_sauce");
+   await page.getByTestId("login-button").click();
+});
