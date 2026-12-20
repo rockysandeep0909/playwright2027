@@ -351,7 +351,7 @@ test.only("TC 22 - using test id", async ({page})=>{
    console.log("Login is successful using test id in playwright")
 });
 
-test("TC 23 - api testing using playwright", async ({page})=>{
+test("TC 23 - api testing using playwright get request", async ({page})=>{
   
    const apicontext=await request.newContext();
    const response=await apicontext.get("https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41")
@@ -359,3 +359,21 @@ test("TC 23 - api testing using playwright", async ({page})=>{
    console.log(response.statusText()); 
 
 })
+
+
+test("TC 24 - api testing using playwright post request", async ({request})=>{
+
+   const requestPayload={
+      "name": "sandeep",
+      "job": "leader"
+   }
+
+   const response=await request.post('https://reqres.in/api/users',{data:requestPayload,headers:{'Accept':'application/json',}})
+   console.log(response.status());
+   const responseBody=await response.json();
+   console.log(responseBody)
+   
+}
+
+
+)
