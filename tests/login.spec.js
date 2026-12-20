@@ -1,5 +1,5 @@
 // login using valid username and password
-import {test,expect} from 'playwright/test'
+import {test,expect,request} from 'playwright/test'
 import 'dotenv/config'
 import userData from '../testdata/userData.json'
 
@@ -343,10 +343,19 @@ test.only("TC 21 - inbuilt playwright locator", async ({page})=>{
 })
 
 test.only("TC 22 - using test id", async ({page})=>{
-   await page.goto("https://www.saucedemo.com/");
-   await page.getByTestId("username").fill("standard_user");
-   await page.getByTestId("password").fill("secret_sauce");
+   await page.goto(process.env.BaseUrl);
+   await page.getByTestId("username").fill(userData.validUser.username);
+   await page.getByTestId("password").fill(userData.validUser.password);
    await page.getByTestId("login-button").click();
 
    console.log("Login is successful using test id in playwright")
 });
+
+test("TC 23 - api testing using playwright", async ({page})=>{
+  
+   const apicontext=await request.newContext();
+   const response=await apicontext.get("https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41")
+   console.log(response.status());
+   console.log(response.statusText()); 
+
+})
